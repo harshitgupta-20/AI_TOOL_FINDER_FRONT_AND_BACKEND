@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Tool Finder</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="navbar-container">
+                <h1 class="navbar-brand">AI Tool Finder</h1>
+                <div class="nav-links">
+                    <button id="homeBtn" class="nav-btn active">Home</button>
+                    <button id="toolsBtn" class="nav-btn">Browse Tools</button>
+                    <button id="adminBtn" class="nav-btn">Admin</button>
+                    <button id="logoutBtn" class="nav-btn" style="display:none;">Logout</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <div class="container">
+            <!-- Home Page -->
+            <section id="homePage" class="page active">
+                <div class="hero">
+                    <h2>Welcome to AI Tool Finder</h2>
+                    <p>Discover, review, and manage AI tools</p>
+                    <button id="startBtn" class="btn btn-primary">Get Started</button>
+                </div>
+            </section>
+
+            <!-- Tools Browsing Page -->
+            <section id="toolsPage" class="page">
+                <div class="tools-header">
+                    <h2>Explore AI Tools</h2>
+                    <div class="filters">
+                        <input 
+                            type="text" 
+                            id="searchInput" 
+                            placeholder="Search tools..." 
+                            class="filter-input"
+                        >
+                        <select id="categoryFilter" class="filter-input">
+                            <option value="">All Categories</option>
+                        </select>
+                        <select id="pricingFilter" class="filter-input">
+                            <option value="">All Pricing</option>
+                            <option value="Free">Free</option>
+                            <option value="Paid">Paid</option>
+                            <option value="Subscription">Subscription</option>
+                        </select>
+                        <select id="ratingFilter" class="filter-input">
+                            <option value="">All Ratings</option>
+                            <option value="1">1+ Stars</option>
+                            <option value="2">2+ Stars</option>
+                            <option value="3">3+ Stars</option>
+                            <option value="4">4+ Stars</option>
+                            <option value="5">5 Stars</option>
+                        </select>
+                        <button id="applyFiltersBtn" class="btn btn-secondary">Apply Filters</button>
+                    </div>
+                </div>
+
+                <div id="toolsList" class="tools-grid">
+                    <!-- Tools will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Tool Details Modal -->
+            <div id="toolModal" class="modal">
+                <div class="modal-content">
+                    <span class="close">&times;</span>
+                    <div id="toolDetails"></div>
+                </div>
+            </div>
+
+            <!-- Admin Page -->
+            <section id="adminPage" class="page">
+                <div class="admin-container">
+                    <div id="adminLoginSection" class="admin-section">
+                        <h2>Admin Login</h2>
+                        <form id="adminLoginForm" class="form">
+                            <div class="form-group">
+                                <label for="adminUsername">Username:</label>
+                                <input 
+                                    type="text" 
+                                    id="adminUsername" 
+                                    required
+                                    placeholder="Enter admin username"
+                                >
+                            </div>
+                            <div class="form-group">
+                                <label for="adminPassword">Password:</label>
+                                <input 
+                                    type="password" 
+                                    id="adminPassword" 
+                                    required
+                                    placeholder="Enter admin password"
+                                >
+                            </div>
+                            <button type="submit" class="btn btn-primary">Login</button>
+                            <button type="button" id="toggleCreateAdmin" class="btn btn-secondary">
+                                Create New Admin
+                            </button>
+                        </form>
+                    </div>
+
+                    <div id="adminCreateSection" class="admin-section" style="display:none;">
+                        <h2>Create Admin Account</h2>
+                        <form id="adminCreateForm" class="form">
+                            <div class="form-group">
+                                <label for="newAdminUsername">Username:</label>
+                                <input 
+                                    type="text" 
+                                    id="newAdminUsername" 
+                                    required
+                                    placeholder="Enter new admin username"
+                                >
+                            </div>
+                            <div class="form-group">
+                                <label for="newAdminPassword">Password:</label>
+                                <input 
+                                    type="password" 
+                                    id="newAdminPassword" 
+                                    required
+                                    placeholder="Enter new admin password"
+                                >
+                            </div>
+                            <button type="submit" class="btn btn-primary">Create Admin</button>
+                            <button type="button" id="toggleBackToLogin" class="btn btn-secondary">
+                                Back to Login
+                            </button>
+                        </form>
+                    </div>
+
+                    <div id="adminDashboard" class="admin-section" style="display:none;">
+                        <h2>Admin Dashboard</h2>
+                        <div class="admin-tabs">
+                            <button class="admin-tab-btn active" data-tab="tools">Manage Tools</button>
+                            <button class="admin-tab-btn" data-tab="reviews">Moderate Reviews</button>
+                        </div>
+
+                        <!-- Tools Management Tab -->
+                        <div id="toolsTab" class="admin-tab active">
+                            <h3>Add New Tool</h3>
+                            <form id="addToolForm" class="form">
+                                <div class="form-group">
+                                    <label for="toolName">Tool Name:</label>
+                                    <input 
+                                        type="text" 
+                                        id="toolName" 
+                                        required
+                                        placeholder="Enter tool name"
+                                    >
+                                </div>
+                                <div class="form-group">
+                                    <label for="toolUseCase">Use Case:</label>
+                                    <textarea 
+                                        id="toolUseCase" 
+                                        required
+                                        placeholder="Describe the tool's use case"
+                                    ></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="toolCategory">Category:</label>
+                                    <input 
+                                        type="text" 
+                                        id="toolCategory" 
+                                        required
+                                        placeholder="Enter category"
+                                    >
+                                </div>
+                                <div class="form-group">
+                                    <label for="toolPricing">Pricing Type:</label>
+                                    <select id="toolPricing" required>
+                                        <option value="">Select pricing type</option>
+                                        <option value="Free">Free</option>
+                                        <option value="Paid">Paid</option>
+                                        <option value="Subscription">Subscription</option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Add Tool</button>
+                            </form>
+
+                            <h3>Tools List</h3>
+                            <div id="adminToolsList" class="admin-tools-list">
+                                <!-- Tools will be loaded here -->
+                            </div>
+                        </div>
+
+                        <!-- Reviews Moderation Tab -->
+                        <div id="reviewsTab" class="admin-tab" style="display:none;">
+                            <h3>Pending Reviews</h3>
+                            <div id="reviewsList" class="reviews-list">
+                                <!-- Reviews will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Toast Notifications -->
+        <div id="toast" class="toast"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
